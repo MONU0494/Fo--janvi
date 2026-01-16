@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Janvi - October 4th</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: #f0faff;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* --- NEW GIFT WRAP LAYER --- */
+        #giftWrap {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #ff7675;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .bow { font-size: 5rem; animation: bounce 1.5s infinite; }
+        .open-text { 
+            color: white; 
+            font-size: 1.5rem; 
+            margin-top: 20px; 
+            font-family: 'Dancing Script', cursive; 
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* --- YOUR ORIGINAL STYLES --- */
+        #rollingWrapper {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe4e1 100%);
+            z-index: 100;
+            transition: transform 2.5s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .main-heading { font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: #b38b6d; margin-bottom: 20px; }
+        
+        .story-card { 
+            width: 320px; 
+            background: white; 
+            border-radius: 20px; 
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            color: #7a5c46;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .story-card i { font-family: 'Dancing Script', cursive; font-size: 1.4rem; color: #d4af37; }
+
+        .magic-btn {
+            padding: 18px 45px; font-size: 1.1rem; font-weight: 800; 
+            background: #b38b6d; border: none; border-radius: 50px; color: #fff;
+            cursor: pointer; box-shadow: 0 5px 15px rgba(179, 139, 109, 0.4);
+        }
+
+        #skyBackground {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(to bottom, #87CEEB, #ffffff);
+            z-index: 10;
+        }
+
+        .cloud {
+            position: absolute; background: white; border-radius: 50px; opacity: 0.8;
+        }
+
+        #balloonContainer {
+            position: absolute;
+            bottom: -600px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 20;
+        }
+
+        .balloon {
+            width: 130px; height: 160px;
+            background: #ff7675;
+            border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+            box-shadow: inset -10px -10px 0 rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .balloon::after {
+            content: ""; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
+            border-left: 12px solid transparent; border-right: 12px solid transparent; border-bottom: 15px solid #ff7675;
+        }
+
+        .rope { width: 2px; height: 120px; background: #555; }
+
+        .birthday-tag {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #2d3436;
+            white-space: nowrap;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="giftWrap" onclick="this.style.transform='translateY(-100%)'">
+        <div class="bow">🎁</div>
+        <div class="open-text">Open me Janvi</div>
+    </div>
+
+    <div id="rollingWrapper">
+        <h1 class="main-heading">A Memory of Us</h1>
+        
+        <div class="story-card">
+            <i>October 4th, Fresher's Party...</i><br><br>
+            That night, the air itself seemed to pause. You had just washed your hair, and as you moved, a fragrance so <b>heavenly</b> took over the room. <br><br>
+            Even as I walked away, the night breeze had changed; the world no longer smelled of autumn air, but only scent of <b>your</b> hairs i was feeling around 
+        </div>
+
+        <button class="magic-btn" id="magicBtn">Roll Up the Curtain</button>
+    </div>
+
+    <div id="skyBackground">
+        <div class="cloud" style="width: 100px; height: 40px; top: 10%; left: 10%;"></div>
+        <div class="cloud" style="width: 150px; height: 50px; top: 20%; right: 15%;"></div>
+        <div class="cloud" style="width: 120px; height: 45px; bottom: 30%; left: 20%;"></div>
+    </div>
+
+    <div id="balloonContainer">
+        <div class="balloon"></div>
+        <div class="rope"></div>
+        <div class="birthday-tag">Happy Birthday Janvi ✨</div>
+    </div>
+
+    <script>
+        const magicBtn = document.getElementById('magicBtn');
+        const wrapper = document.getElementById('rollingWrapper');
+        const balloonContainer = document.getElementById('balloonContainer');
+
+        magicBtn.addEventListener('click', () => {
+            wrapper.style.transform = "translateY(-100%)";
+
+            if (navigator.vibrate) navigator.vibrate([100, 200, 100]);
+
+            setTimeout(() => {
+                gsap.to(balloonContainer, {
+                    bottom: "25%", 
+                    duration: 7,
+                    ease: "power1.out",
+                    onComplete: () => {
+                        gsap.to(balloonContainer, {
+                            x: "+=25",
+                            repeat: -1,
+                            yoyo: true,
+                            duration: 3,
+                            ease: "sine.inOut"
+                        });
+                    }
+                });
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
